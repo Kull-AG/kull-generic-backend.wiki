@@ -44,8 +44,9 @@ using Unity;
             });
         }
     }
-	```
 	
+```
+
 ## backendconfig.json
 
 You have to use the backendconfig.json file for the config, as there is no appsettings.json in MVC 5
