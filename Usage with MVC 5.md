@@ -5,9 +5,16 @@
 Install the following packages:
 
 - Kull.GenericBackend
+- Swashbuckle.Core
 - Unity.Mvc
 
 The should create a UnityMvcActivator.cs and a UnityConfig.cs in the App_Start directory.
+
+If you want to use Unity in your Web Api part as well, add the following package, too:
+
+- Unity.AspNet.WebApi
+
+This will ask you if you want to override UnityConfig.cs. Do not do this.
 
 ## UnityConfig.cs
 
@@ -45,6 +52,36 @@ using Unity;
         }
     }
 	
+```
+
+## Global.asax
+
+In the global file, you have to add the Config for swagger:
+
+```C#
+GlobalConfiguration.Configure(http =>
+            {
+                //Swagger is added for testing purposes 
+                // http://localhost:59150/swagger/docs/v1
+                // http://localhost:59150/swagger/ui/index
+                http.EnableSwagger(c =>
+                {
+                    c.SingleApiVersion("v1", "Api v1");
+                    c.PrettyPrint();
+                    c.AddGenericBackend(); // IMPORTANT!
+                })
+                // If you want, enable swagger ui
+                //.EnableSwaggerUi();
+
+            });
+```
+
+## RouteConfig
+
+In your RegisterRoutes method (usually in RouteConfig.cs in the App_Start folder), add the following line:
+
+```C#
+routes.UseGenericBackend();
 ```
 
 ## backendconfig.json
