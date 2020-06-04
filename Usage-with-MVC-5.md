@@ -8,13 +8,23 @@ Install the following packages:
 - Swashbuckle.Core
 - Unity.Mvc
 
-The should create a UnityMvcActivator.cs and a UnityConfig.cs in the App_Start directory.
+This should create a UnityMvcActivator.cs and a UnityConfig.cs in the App_Start directory.
 
 If you want to use Unity in your Web Api part as well, add the following package, too:
 
 - Unity.AspNet.WebApi
 
 This will ask you if you want to override UnityConfig.cs. Do not do this.
+
+## UnityMvcActivator.cs
+
+There you'll find something like this:
+
+```C#
+// TODO: Uncomment if you want to use PerRequestLifetimeManager
+//Microsoft.Web.Infrastructure.DynamicModuleHelper.DynamicModuleUtility.RegisterModule(typeof(UnityPerRequestHttpModule));
+```
+Do as it is written and uncomment this line, as we rely on the `PerRequestLifetimeManager`
 
 ## UnityConfig.cs
 
