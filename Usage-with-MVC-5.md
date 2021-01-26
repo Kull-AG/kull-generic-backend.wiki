@@ -1,4 +1,4 @@
-# Usage with .Net Framework 4.7+ and MVC 5
+# Usage with .Net Framework 4.8 and MVC 5
 
 ## Install Packages
 
