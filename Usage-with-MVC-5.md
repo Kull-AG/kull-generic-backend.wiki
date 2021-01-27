@@ -96,4 +96,8 @@ routes.UseGenericBackend();
 
 ## backendconfig.json
 
-You have to use the backendconfig.json file for the config, as there is no appsettings.json in MVC 5
+You have to use the backendconfig.json file for the config, as there is no appsettings.json in MVC 5 
+
+## Web.config
+
+Make sure, you have `<httpRuntime targetFramework="4.8" />` (or at least 4.5) in web.config, else you will get weird errors.
