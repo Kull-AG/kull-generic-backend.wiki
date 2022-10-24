@@ -1,7 +1,7 @@
 # Extension Points
 
 The whole tool is easily extensible by using the integrated Dependency Injection System of Asp.Net Core
-There are two main things you can do:
+Common tasks you can do:
 
 - Write a IParameterInterceptor, as an example see [SystemParameters.cs](https://github.com/Kull-AG/kull-generic-backend/blob/master/Kull.GenericBackend/Filter/SystemParameters.cs). This allows you to add or remove parameters
 - Write a IGenericSPSerializer, as an example see [GenericSPFileSerializer.cs](https://github.com/Kull-AG/kull-generic-backend/blob/master/Kull.GenericBackend/Serialization/GenericSPFileSerializer.cs). This allows you to make a different result.
@@ -9,3 +9,4 @@ There are two main things you can do:
 - Write a IResponseExceptionHandler, see [SqlServerExceptionHandler.cs](https://github.com/Kull-AG/kull-generic-backend/blob/master/Kull.GenericBackend/Error/SqlServerExceptionHandler.cs). Use this to handle exceptions for the client or for logging
 
 If you write an extension, it's best to do so using an Extension Method to the [GenericBackendBuilder](https://github.com/Kull-AG/kull-generic-backend/blob/master/Kull.GenericBackend/Builder/GenericBackendBuilder.cs)
+
