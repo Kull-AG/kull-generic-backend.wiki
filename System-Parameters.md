@@ -10,11 +10,12 @@ If you want to configure these on your own, you can do something like this:
 ```C#
 services.AddGenericBackend()
 //...
-.AddSystemParameters(c =>
+.AddSystemParameters(prms =>
     {
-        c.Clear(); // clean existing parameters
-        c.AddSystemParameter("UserName", c => c.User?.Identity?.Name); // add your own, beeing based on HttpContext
-        c.AddSystemParameter("UserClaimsJson", c => System.Text.Json.JsonSerializer.Serialize(GetClaims(c.User))); 
+        prms.Clear(); // clean existing parameters
+        prms.AddSystemParameter("UserName", c => c.User?.Identity?.Name); // add your own, beeing based on HttpContext
+        prms.AddSystemParameter("UserClaimsJson", c => System.Text.Json.JsonSerializer.Serialize(GetClaims(c.User))); 
+        prms.AddSystemParameter("SchemaName.ProcecureName.ParameterNameInThere", c => "I am a webserver"); // used for a single proc only
     });
 
 Dictionary<string, object> GetClaims(ClaimsPrincipal? user) => user?.Claims?.GroupBy(c => c.Type).ToDictionary(c => c.Key, c =>
