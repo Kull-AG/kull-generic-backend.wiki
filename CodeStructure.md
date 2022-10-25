@@ -43,3 +43,24 @@ The `SystemParameters` Filters are responsible for handling globally valid Param
 ## Middleware
 
 The actual code that handles the execution of a request. For historic reason that class is named `GenericSPMiddleware` though the Generic Backend can now also execute Views and Functions. 
+
+## Parameters
+
+Contains a number of Parameter Utility classes, some of which are used for the integrated Filters. The Base Class for all Parameters is `WebApiParameter`. It contains two main properties: `SqlName` which is the name of the Parameter in SQL. This can be 
+null if a parameter does not map to a SQL Parameter (rather an edge case). On the other side there is `WebApiName` which is 
+the name of the Parameter in the OpenApi Spec, which can be Null, 
+too in case the Parameter is not visible to OpenApi.
+
+The `DbApiParameter` is kind of the default implementation of a `WebApiParameter` and is just what will be used by default. It can be replaced by one of the interceptors.
+
+The two File Parameters (`FileValueParameter` and `FileDescriptorParameter`) work together to model files, they are used from the `Filter.FileParameterInterceptor`.
+
+The `SystemParameter` is used by the `Filter.SystemParamters` Interceptor. This is an example where WebApiName will be null as the value is provided by the System and not by the user.
+
+The `TableValuedParameter` will be used by GenericBackend for Table Valued Parameters - like the name tells you already.
+
+The `OutputParameter` is a special case which model OUT Parameters from SQL which can be returned in Generic Backend.
+
+## Serialization
+
+Used for generating the actual Response Body. Can be Json (default), Xml (not really a good thing, but why not), a File or nothing (meaning just HTTP Response Code, no content). You can also write your own Serializer if you want. 
