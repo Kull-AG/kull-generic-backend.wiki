@@ -63,4 +63,19 @@ The `OutputParameter` is a special case which model OUT Parameters from SQL whic
 
 ## Serialization
 
-Used for generating the actual Response Body. Can be Json (default), Xml (not really a good thing, but why not), a File or nothing (meaning just HTTP Response Code, no content). You can also write your own Serializer if you want. 
+Used for generating the actual Response Body. Can be something like Json (default), Xml (not really a good thing, but why not), a File or nothing (meaning just HTTP Response Code, no content). You can also write your own Serializer if you want. 
+
+The process to determine what serializer is chosen, the following process applies:
+- It the `Method` has a specific `ResultType` specified, than the Serializer must support that `ResultType`. Usually that's only the case for one serializer
+- Each serializer has a method named `GetSerializerPriority` which returns a priority based on the `Accept` Header. Browsers usally send generic stuff like */* which is acually supported by all serializers. Then the one with lowest priority is chosen which is usually Json. A serializer may decide not to support an `Accept` Header at all in which case the priority is `null` . It may also decide to return priority ` 0` which means not to look for a lower priority and force usage of that serializer.
+
+That logic is implemented in [SerializerResolver.cs](https://github.com/Kull-AG/kull-generic-backend/blob/master/Kull.GenericBackend/Serialization/SerializerResolver.cs)
+
+There are a number of built-in Serializers:
+- Json.Net Serializer which is included in .Net 4.8 only
+- System.Text.Json which is included in .Net Core only
+- None Serializer which does not return a body
+- Xml Serializer
+- File Serializer
+
+A serializer is also responsible for providing the OpenApi Schema for the Result which will be called by OpenApi/Swagger. See also the [IGenericSPSerializer](https://github.com/Kull-AG/kull-generic-backend/blob/master/Kull.GenericBackend/Serialization/IGenericSPSerializer.cs)
