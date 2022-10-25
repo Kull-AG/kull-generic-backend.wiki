@@ -1,5 +1,3 @@
-# Code Structure
-
 The Code is structured in Folders which map to C# Namespaces. 
 
 ## Builder
