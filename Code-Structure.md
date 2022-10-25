@@ -1,3 +1,5 @@
+# Code Structure
+
 The Code is structured in Folders which map to C# Namespaces. 
 
 ## Builder
@@ -77,3 +79,20 @@ There are a number of built-in Serializers:
 - File Serializer
 
 A serializer is also responsible for providing the OpenApi Schema for the Result which will be called by OpenApi/Swagger. See also the [IGenericSPSerializer](https://github.com/Kull-AG/kull-generic-backend/blob/master/Kull.GenericBackend/Serialization/IGenericSPSerializer.cs)
+
+## SwaggerGeneration
+
+Responsible for generating the OpenApi Code using Microsoft.OpenApi
+
+## Utils
+
+Just some small, generic helper classes
+
+# Third Party Packages
+
+This package relies on a number of packages:
+
+- [Kull.DatabaseMetadata](https://github.com/Kull-AG/kull-databasemetadata) for getting metadata about Database Objects.
+- [Kull.Data](https://github.com/Kull-AG/kull-data) as a very simple ORM
+- System.Text.Json for JSON Serialization in .Net Core, and Newtonsoft.Json for .Net Framework
+- [Microsoft.OpenApi/OpenAPI.Net](https://github.com/microsoft/OpenAPI.NET) for generation the OpenApi stuff.
